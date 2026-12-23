@@ -1,0 +1,50 @@
+# Menggambar ulang ular dan kota 3D dari grafik kontribusi, tiap hari pukul 03.17 WIB.
+# Hasilnya disimpan di cabang "output" supaya riwayat cabang utama tetap bersih.
+name: Animasi kontribusi
+
+on:
+  schedule:
+    - cron: "17 20 * * *" # 20.17 UTC = 03.17 WIB
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/animasi-kontribusi.yml", "config/**"]
+
+permissions:
+  contents: write
+
+concurrency: animasi-kontribusi
+
+jobs:
+  gambar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Ular pemakan kontribusi
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/ular.svg?color_snake=#0e1a6b&color_dots=#ebedf0,#c3cbfd,#8e9cfa,#5a6ff8,#2340f5
+            dist/ular-dark.svg?color_snake=#d6ff3d&color_dots=#161b22,#1b2a8f,#2340f5,#6f82ff,#b4beff
+
+      - name: Kota kontribusi 3D
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: ./config/kontribusi-3d.json
+
+      - name: Simpan ke cabang output
+        run: |
+          mv profile-3d-contrib/*.svg dist/
+          ls -l dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan output
+          git add -f dist
+          git mv dist/* .
+          git commit -m "Perbarui animasi kontribusi"
+          git push --force origin output

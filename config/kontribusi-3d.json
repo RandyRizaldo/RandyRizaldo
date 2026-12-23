@@ -1,0 +1,40 @@
+[
+  {
+    "type": "normal",
+    "fileName": "kontribusi-3d.svg",
+    "backgroundColor": "#ffffff",
+    "foregroundColor": "#0e1a6b",
+    "strongColor": "#2340f5",
+    "weakColor": "#59636e",
+    "radarColor": "#2340f5",
+    "growingAnimation": true,
+    "contribColors": ["#e6e8f3", "#aab5fb", "#6b7efa", "#2340f5", "#c4f000"],
+    "l10n": {
+      "commit": "Commit",
+      "repo": "Repo",
+      "review": "Review",
+      "pullreq": "PR",
+      "issue": "Issue",
+      "contrib": "kontribusi"
+    }
+  },
+  {
+    "type": "normal",
+    "fileName": "kontribusi-3d-dark.svg",
+    "backgroundColor": "#0d1117",
+    "foregroundColor": "#f4f3ec",
+    "strongColor": "#d6ff3d",
+    "weakColor": "#9198a1",
+    "radarColor": "#7d8dff",
+    "growingAnimation": true,
+    "contribColors": ["#1c2333", "#1d2fb0", "#2340f5", "#7d8dff", "#d6ff3d"],
+    "l10n": {
+      "commit": "Commit",
+      "repo": "Repo",
+      "review": "Review",
+      "pullreq": "PR",
+      "issue": "Issue",
+      "contrib": "kontribusi"
+    }
+  }
+]
